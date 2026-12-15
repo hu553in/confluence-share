@@ -32,7 +32,7 @@ jobs:
         with:
           go-version: stable
           cache: false
-      - uses: hu553in/common-things/.github/actions/setup-shfmt@main
+      - uses: hu553in/repo-ops/.github/actions/setup-shfmt@main
       - run: make install-deps
       - run: make check
       - if: always()
@@ -59,6 +59,6 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
-    uses: hu553in/common-things/.github/workflows/submit-maven-dependencies.yml@main
+    uses: hu553in/repo-ops/.github/workflows/submit-maven-dependencies.yml@main
     with:
       java_version: '27'
