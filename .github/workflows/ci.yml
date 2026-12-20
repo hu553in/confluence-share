@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -23,16 +23,21 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '27'
+          java-version-file: .tool-versions
           cache: maven
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: actions/setup-go@v7
+      - uses: hu553in/repo-ops/.github/actions/setup-tools@main
         with:
-          go-version: stable
-          cache: false
-      - uses: hu553in/repo-ops/.github/actions/setup-shfmt@main
+          lefthook: 'true'
+          shfmt: 'true'
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun|${{ runner.os }}|${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun|${{ runner.os }}|
       - run: make install-deps
       - run: make check
       - if: always()
@@ -53,12 +58,21 @@ jobs:
           name: confluence-share
           path: target/confluence-share-*.jar
           if-no-files-found: error
+          overwrite: true
           retention-days: 14
 
   dependency-submission:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    uses: hu553in/repo-ops/.github/workflows/submit-maven-dependencies.yml@main
-    with:
-      java_version: '27'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version-file: .tool-versions
+          cache: maven
+      - uses: advanced-security/maven-dependency-submission-action@v6

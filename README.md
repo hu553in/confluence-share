@@ -18,7 +18,7 @@ make build
 `make build` packages the plugin without running tests. Use `make check` for the full development
 gate before installing it.
 
-Upload the built `confluence-share-*.jar` from `target/` through **Manage apps → Upload app** in
+Upload the built `confluence-share-*.jar` from `target/` through **Manage apps -> Upload app** in
 Confluence administration. Installation requires system administrator permissions.
 
 If **Upload app** is missing, add the JVM option `-Dupm.plugin.upload.enabled=true` and restart
@@ -96,18 +96,20 @@ Restarting clears its links.
 
 ## Development
 
-Repository checks also require Bun, shfmt, and curl.
+Repository checks also require Bun, `lefthook`, `actionlint`, `shfmt`, `shellcheck`, `cog`, and
+`curl`.
 
 ```bash
 make install-deps
-bunx lefthook install
+lefthook install
 make check
 ```
 
-`make check` runs repository checks, Maven verification and a local preview smoke test. Maven
-verification includes Error Prone, JUnit tests, SpotBugs and coverage checks. `make check-fix`
-applies supported fixes before running the full gate. The pre-commit hook runs `make check-fix`; CI
-runs `make check`.
+Run `make check-fix` to apply supported fixes before the full check, or `make check-static`
+(`make check-static-fix`) for offline static checks. The pre-commit hook runs
+`make check-static-fix`. Coverage requires at least 80% of lines and 70% of branches; the report is
+`target/site/jacoco/index.html`.
 
-For focused checks, use `make lint`, `make lint-fix` or `make test`. Coverage requires at least 80%
-of lines and 70% of branches; the report is `target/site/jacoco/index.html`.
+## License
+
+[MIT](LICENSE)
