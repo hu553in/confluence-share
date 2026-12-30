@@ -2,7 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-bash scripts/preview.sh 0 >target/preview.log 2>&1 &
+: >target/preview.log
+bash scripts/preview.sh 0 >>target/preview.log 2>&1 &
 preview_pid=$!
 trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
 

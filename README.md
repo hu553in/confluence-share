@@ -7,9 +7,9 @@ password. Recipients do not need a Confluence account.
 
 ## Build and install
 
-Requires Make, unzip and a JDK satisfying the build requirement in [pom.xml](pom.xml). Put the JDK
-on `PATH` or set `JAVA_HOME`. The Maven wrapper downloads Maven. The POM defines the target
-Confluence API version and Java bytecode level. Run from the repository root:
+Requires Make and a JDK satisfying the build requirement in [pom.xml](pom.xml). Put the JDK on
+`PATH` or set `JAVA_HOME`. The Maven wrapper downloads Maven. The POM defines the target Confluence
+API version and Java bytecode level. Run from the repository root:
 
 ```bash
 make build
@@ -105,9 +105,9 @@ lefthook install
 make check
 ```
 
-Run `make check-fix` to apply supported fixes before the full check, or `make check-static`
-(`make check-static-fix`) for offline static checks. The pre-commit hook runs
-`make check-static-fix`. Coverage requires at least 80% of lines and 70% of branches; the report is
+Run `make check-fix` to apply supported fixes before the full check. For static checks only, use
+`make check-static` or `make check-static-fix`. The pre-commit hook runs `make check-static-fix`.
+Coverage requires at least 80% of lines and 70% of branches; the report is
 `target/site/jacoco/index.html`.
 
 ## License
