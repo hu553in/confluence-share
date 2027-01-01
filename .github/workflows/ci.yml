@@ -38,8 +38,8 @@ jobs:
           key: bun|${{ runner.os }}|${{ hashFiles('bun.lock') }}
           restore-keys: |
             bun|${{ runner.os }}|
-      - run: make install-deps
-      - run: make check
+      - run: bun ci
+      - run: bun check:all
       - if: always()
         uses: actions/upload-artifact@v7
         with:

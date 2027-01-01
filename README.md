@@ -7,16 +7,16 @@ password. Recipients do not need a Confluence account.
 
 ## Build and install
 
-Requires Make and a JDK satisfying the build requirement in [pom.xml](pom.xml). Put the JDK on
-`PATH` or set `JAVA_HOME`. The Maven wrapper downloads Maven. The POM defines the target Confluence
-API version and Java bytecode level. Run from the repository root:
+Requires Bun and a JDK satisfying the build requirement in [pom.xml](pom.xml). Put the JDK on `PATH`
+or set `JAVA_HOME`. The Maven wrapper downloads Maven. The POM defines the target Confluence API
+version and Java bytecode level. Run from the repository root:
 
 ```bash
-make build
+bun run build
 ```
 
-`make build` packages the plugin without running tests. Use `make check` for the full development
-gate before installing it.
+`bun run build` packages the plugin without running tests. Use `bun check:all` for the full
+development gate before installing it.
 
 Upload the built `confluence-share-*.jar` from `target/` through **Manage apps -> Upload app** in
 Confluence administration. Installation requires system administrator permissions.
@@ -85,28 +85,27 @@ published.
 ## Local preview
 
 ```bash
-make preview
+bun run preview
 ```
 
 Open `http://127.0.0.1:8098/wiki/plugins/servlet/confluence-share/manage?pageId=1`. Use
-`make preview PORT=8099` to choose a different port. Stop the preview with Ctrl+C.
+`PORT=8099 bun run preview` to choose a different port. Stop the preview with Ctrl+C.
 
 The preview uses a test page and in-memory data. It does not connect to a real Confluence instance.
 Restarting clears its links.
 
 ## Development
 
-Repository checks also require Bun, `lefthook`, `actionlint`, `shfmt`, `shellcheck`, `cog`, and
-`curl`.
+Repository checks also require `lefthook`, `actionlint`, `shfmt`, `shellcheck`, `cog`, and `curl`.
 
 ```bash
-make install-deps
+bun ci
 lefthook install
-make check
+bun check:all
 ```
 
-Run `make check-fix` to apply supported fixes before the full check. For static checks only, use
-`make check-static` or `make check-static-fix`. The pre-commit hook runs `make check-static-fix`.
+Run `bun check:fix` to apply supported fixes before the full check. For static checks only, use
+`bun check:static` or `bun check:static:fix`. The pre-commit hook runs `bun check:static:fix`.
 Coverage requires at least 80% of lines and 70% of branches; the report is
 `target/site/jacoco/index.html`.
 

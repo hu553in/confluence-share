@@ -2,6 +2,19 @@
   "name": "confluence-share",
   "private": true,
   "license": "MIT",
+  "scripts": {
+    "build": "./mvnw package -DskipTests",
+    "check:all": "bun lint:files && bun check:repo && ./mvnw verify dependency:build-classpath -Dmdep.outputFile=target/preview-classpath.txt && bash scripts/check-preview.sh",
+    "check:fix": "bun lint:fix && bun check:all",
+    "check:repo": "lefthook validate && actionlint",
+    "check:static": "bun lint && bun check:repo",
+    "check:static:fix": "bun lint:fix && bun check:static",
+    "lint": "bun lint:files && ./mvnw validate",
+    "lint:files": "bun fmt --check && bun fmt --no-config --print-width=100 --check bunfig.toml && stylelint --max-warnings 0 'src/main/resources/**/*.css' && shfmt -d scripts/*.sh && shellcheck scripts/*.sh",
+    "lint:fix": "stylelint --max-warnings 0 --fix 'src/main/resources/**/*.css' && bun fmt && bun fmt --no-config --print-width=100 bunfig.toml && shfmt -w scripts/*.sh && ./mvnw spotless:apply",
+    "preview": "./mvnw -q test-compile dependency:build-classpath -Dmdep.outputFile=target/preview-classpath.txt && bash scripts/preview.sh \"$PORT\"",
+    "test": "./mvnw test"
+  },
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.2",
     "prettier": "^3.10.3",
