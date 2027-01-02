@@ -60,6 +60,7 @@ public final class ConfluencePages implements PageAccess {
     return view(page);
   }
 
+  @SuppressWarnings("deprecation") // Host user directory API on the targeted 9.2 runtime.
   private boolean canPublish(String userKey, Page page) {
     if (userKey == null) return false;
     ConfluenceUser user = users.getExistingUserByKey(new UserKey(userKey));
@@ -83,7 +84,7 @@ public final class ConfluencePages implements PageAccess {
   }
 
   @Override
-  @SuppressWarnings("deprecation")
+  @SuppressWarnings("deprecation") // AttachmentManager lookup on the targeted 9.2 runtime.
   public Asset asset(PageAccess.Document sharedPage, String filename) {
     Page owner = page(sharedPage.id());
     Attachment attachment = attachmentManager.getAttachment(owner, filename);

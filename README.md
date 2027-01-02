@@ -15,8 +15,7 @@ version and Java bytecode level. Run from the repository root:
 bun run build
 ```
 
-`bun run build` packages the plugin without running tests. Use `bun check:all` for the full
-development gate before installing it.
+`bun run build` packages the plugin without running tests.
 
 Upload the built `confluence-share-*.jar` from `target/` through **Manage apps -> Upload app** in
 Confluence administration. Installation requires system administrator permissions.
@@ -85,29 +84,28 @@ published.
 ## Local preview
 
 ```bash
-bun run preview
+bun preview
 ```
 
 Open `http://127.0.0.1:8098/wiki/plugins/servlet/confluence-share/manage?pageId=1`. Use
-`PORT=8099 bun run preview` to choose a different port. Stop the preview with Ctrl+C.
+`PORT=8099 bun preview` to choose a different port. Stop the preview with Ctrl+C.
 
 The preview uses a test page and in-memory data. It does not connect to a real Confluence instance.
 Restarting clears its links.
 
 ## Development
 
-Repository checks also require `lefthook`, `actionlint`, `shfmt`, `shellcheck`, `cog`, and `curl`.
+Repository checks also require `lefthook`, `actionlint`, `shfmt`, `shellcheck`, `trivy`, and `curl`.
 
 ```bash
 bun ci
-lefthook install
 bun check:all
 ```
 
-Run `bun check:fix` to apply supported fixes before the full check. For static checks only, use
-`bun check:static` or `bun check:static:fix`. The pre-commit hook runs `bun check:static:fix`.
-Coverage requires at least 80% of lines and 70% of branches; the report is
-`target/site/jacoco/index.html`.
+Run `bun check:static` to skip the vulnerability audit, tests, and preview check. Use
+`bun check:fix` or `bun check:static:fix` to apply fixes first. For optional Git hooks, install
+Cocogitto (`cog`) and run `lefthook install`. Coverage requires at least 80% of lines and 70% of
+branches; the report is `target/site/jacoco/index.html`.
 
 ## License
 

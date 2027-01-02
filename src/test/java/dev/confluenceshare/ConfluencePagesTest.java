@@ -18,7 +18,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.Test;
 
 /** Real host entities; only manager calls are replaced at the Confluence boundary. */
-@SuppressWarnings("deprecation")
 class ConfluencePagesTest {
   private final PageAccess.Document document =
       new PageAccess.Document(1, "TEST", "Title", "<p>Body</p>");

@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 
 class PluginDescriptorTest {
   @Test
+  @SuppressWarnings("deprecation") // Host ConditionElementParser.makeConditions on 9.2.
   void pageActionConditionsAreAcceptedByTheHostParserAndRequireBothChecks() throws Exception {
     org.jsoup.nodes.Element item;
     try (var input = getClass().getResourceAsStream("/atlassian-plugin.xml")) {

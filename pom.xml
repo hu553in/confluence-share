@@ -250,8 +250,7 @@
               <rules>
                 <requireJavaVersion>
                   <version>[21,)</version>
-                  <message>Run Maven with JDK 21 or newer. The plugin targets Java
-                                        17.</message>
+                  <message>Run Maven with JDK 21 or newer. The plugin targets Java 17.</message>
                 </requireJavaVersion>
                 <requireMavenVersion>
                   <version>[3.9,)</version>
@@ -347,6 +346,7 @@
             <!-- Required by Error Prone on the minimum supported build JDK 21. -->
             <arg>-XDaddTypeAnnotationsToSymbol=true</arg>
             <arg>-Xplugin:ErrorProne</arg>
+            <arg>-Xlint:deprecation</arg>
             <arg>-Werror</arg>
             <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</arg>
             <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED</arg>
@@ -451,9 +451,8 @@
             <Bundle-SymbolicName>dev.confluenceshare.confluence-share</Bundle-SymbolicName>
             <Export-Package>!*</Export-Package>
             <Private-Package>dev.confluenceshare.*</Private-Package>
-            <Import-Package>
-                            !org.jsoup.*,org.eclipse.gemini.blueprint.service.importer.support;resolution:=optional,com.atlassian.confluence.plugin.descriptor.web.conditions,com.atlassian.confluence.plugin.descriptor.web.conditions.user,*
-                        </Import-Package>
+            <Import-Package
+            >!org.jsoup.*,org.eclipse.gemini.blueprint.service.importer.support;resolution:=optional,com.atlassian.confluence.plugin.descriptor.web.conditions,com.atlassian.confluence.plugin.descriptor.web.conditions.user,*</Import-Package>
             <Embed-Dependency>jsoup;scope=compile</Embed-Dependency>
             <Spring-Context>*</Spring-Context>
           </instructions>

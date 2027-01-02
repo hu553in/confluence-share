@@ -4,14 +4,16 @@
   "license": "MIT",
   "scripts": {
     "build": "./mvnw package -DskipTests",
-    "check:all": "bun lint:files && bun check:repo && ./mvnw verify dependency:build-classpath -Dmdep.outputFile=target/preview-classpath.txt && bash scripts/check-preview.sh",
+    "check:all": "bun lint:files && bun check:repo && bun check:vulns && ./mvnw verify dependency:build-classpath -Dmdep.outputFile=target/preview-classpath.txt && bash scripts/check-preview.sh",
     "check:fix": "bun lint:fix && bun check:all",
     "check:repo": "lefthook validate && actionlint",
     "check:static": "bun lint && bun check:repo",
     "check:static:fix": "bun lint:fix && bun check:static",
+    "check:vulns": "trivy fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 .",
+    "deps:yolo": "bun update -i --minimum-release-age=0 && rm bun.lock && bun i --minimum-release-age=0 && bun dedupe --check",
     "lint": "bun lint:files && ./mvnw validate",
-    "lint:files": "bun fmt --check && bun fmt --no-config --print-width=100 --check bunfig.toml && stylelint --max-warnings 0 'src/main/resources/**/*.css' && shfmt -d scripts/*.sh && shellcheck scripts/*.sh",
-    "lint:fix": "stylelint --max-warnings 0 --fix 'src/main/resources/**/*.css' && bun fmt && bun fmt --no-config --print-width=100 bunfig.toml && shfmt -w scripts/*.sh && ./mvnw spotless:apply",
+    "lint:files": "bun fmt --check && bun fmt --no-config --print-width=100 --check '**/*.toml' && stylelint --max-warnings 0 --ignore-path .gitignore '**/*.css' && shfmt -d scripts && shfmt -f=0 scripts | xargs -0 -r shellcheck --",
+    "lint:fix": "stylelint --max-warnings 0 --fix --ignore-path .gitignore '**/*.css' && bun fmt && bun fmt --no-config --print-width=100 '**/*.toml' && shfmt -w scripts && ./mvnw spotless:apply",
     "preview": "./mvnw -q test-compile dependency:build-classpath -Dmdep.outputFile=target/preview-classpath.txt && bash scripts/preview.sh \"$PORT\"",
     "test": "./mvnw test"
   },
@@ -21,5 +23,6 @@
     "stylelint": "^18.3.0",
     "stylelint-config-standard": "^41.1.0"
   },
-  "packageManager": "bun@1.5.0"
+  "packageManager": "bun@1.5.0",
+  "trustedDependencies": []
 }
